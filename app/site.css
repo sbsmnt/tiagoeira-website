@@ -1,0 +1,28 @@
+/* This site's own styles, apart from globals.css because the shadcn CLI rewrites that one. */
+html {
+  --brand-cyan: #00bccd;
+  --brand-purple: #7972f3;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* The theme switch opens the new theme in a circle, so the usual cross-fade is off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-purple: var(--brand-purple);
+}
+
+@utility shell {
+  width: min(70rem, 100% - 3rem);
+  margin-inline: auto;
+}

@@ -43,4 +43,11 @@ describe("experiences", () => {
     expect(e.logo).toMatch(/^\//);
     expect(existsSync(join(publicDir, e.logo as string))).toBe(true);
   });
+
+  it.each(experiences.filter((e) => e.logoOnDark && e.logoOnDark !== "white"))(
+    "$company logo for the dark theme exists in /public",
+    (e) => {
+      expect(existsSync(join(publicDir, e.logoOnDark as string))).toBe(true);
+    },
+  );
 });

@@ -2,6 +2,8 @@ export type Experience = {
   company: string;
   period: string;
   logo?: string;
+  /** For a logo that can't be seen on a dark background: another file, or "white" to recolour it. */
+  logoOnDark?: string;
   technologies: string[];
   highlights: string[];
 };
@@ -11,6 +13,7 @@ export const experiences: Experience[] = [
     company: "Zizr",
     period: "2025 — Present",
     logo: "/images/company/zizr-logo.svg",
+    logoOnDark: "white",
     technologies: [
       "TypeScript",
       "React",
@@ -33,6 +36,7 @@ export const experiences: Experience[] = [
     company: "designenlassen",
     period: "2024 — 2025",
     logo: "/images/company/DL_logo_blue.png",
+    logoOnDark: "/images/company/dl-logo-de-white.svg",
     technologies: ["TypeScript", "React", "Node.js", "Next JS", "REST API", "AWS", "Figma"],
     highlights: [
       "Modernised a German design-services marketplace, restructuring the platform and migrating its PHP frontend to React with Next.js.",
@@ -44,6 +48,7 @@ export const experiences: Experience[] = [
     company: "additiv",
     period: "2021 — 2024",
     logo: "/images/company/additiv-temenos-logo-gray.svg",
+    logoOnDark: "white",
     technologies: ["TypeScript", "React", "Micro-frontends", "bit.dev", "REST API", "Azure"],
     highlights: [
       "Migrated a React wealth-management application to a micro-frontend architecture using Bit.",
@@ -57,6 +62,7 @@ export const experiences: Experience[] = [
     company: "Insparya",
     period: "2019 — 2021",
     logo: "/images/company/insparya_logo.svg",
+    logoOnDark: "/images/company/insparya_logo_white.svg",
     technologies: [
       "JavaScript",
       "React",
@@ -87,6 +93,7 @@ export const experiences: Experience[] = [
     company: "Smartlinks",
     period: "2017 — 2018",
     logo: "/images/company/logo-smartlinks.png",
+    logoOnDark: "white",
     technologies: ["PHP", "JavaScript", "React", "MySQL", "CSS", "REST API"],
     highlights: [
       "Built internal React tooling, performance-focused web applications, custom WordPress solutions and e-commerce integrations across WooCommerce, OpenCart and Magento.",
@@ -114,7 +121,8 @@ export const experiences: Experience[] = [
   {
     company: "Quinta Digital",
     period: "2015 — 2016",
-    logo: "/images/company/logo-quinta-digital.png",
+    logo: "/images/company/logo-quinta-digital-dark-text.png",
+    logoOnDark: "/images/company/logo-quinta-digital.png",
     technologies: ["JavaScript", "PHP", "MySQL", "CSS"],
     highlights: [
       "Developed responsive websites and JavaScript features.",
