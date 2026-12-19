@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { Providers } from "./_components/providers";
+import { themeScript } from "./_components/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
@@ -51,8 +53,19 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      // The theme script adds a class before React starts.
+      suppressHydrationWarning
+      className={`${inter.variable} font-sans antialiased motion-safe:scroll-smooth`}
+    >
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: our own fixed script, inline so that it runs before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

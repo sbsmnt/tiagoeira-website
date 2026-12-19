@@ -18,3 +18,24 @@ vi.mock("next/image", () => ({
     <img alt={alt} {...props} />
   ),
 }));
+
+// jsdom has no matchMedia. Nothing matches unless a test says otherwise.
+window.matchMedia ??= (media) =>
+  ({
+    media,
+    matches: false,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+  }) as unknown as MediaQueryList;
+
+// Nor IntersectionObserver. Nothing ever comes into view.
+window.IntersectionObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+} as unknown as typeof IntersectionObserver;

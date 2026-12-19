@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { Hero } from "./_components/hero";
 
 export const metadata: Metadata = {
   title: "Page not found — Tiago Eira",
@@ -10,18 +13,13 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main>
-      <section className="hero" id="top">
-        <div className="shell hero__content">
-          <p className="eyebrow">404</p>
-          <h1>Page not found</h1>
-          <p className="hero__role">Sorry, this path does not exist.</p>
-          <div className="not-found__actions">
-            <Link className="button button--outline" href="/">
-              Go back home
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Hero eyebrow="404" title="Page not found" subtitle="Sorry, this path does not exist.">
+        <ScrollReveal delay={0.6} className="mt-10">
+          <Button asChild size="lg">
+            <Link href="/">Go back home</Link>
+          </Button>
+        </ScrollReveal>
+      </Hero>
     </main>
   );
 }
